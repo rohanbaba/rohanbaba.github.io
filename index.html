@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rohanbaba on GitHub: the interesting repos</title>
+<meta name="description" content="An index of the interesting public repos on github.com/rohanbaba, sorted by category. Hardware tools, a flight map maker, a backup checker.">
+<meta property="og:title" content="rohanbaba on GitHub: the interesting repos">
+<meta property="og:description" content="Hardware tools, a flight map maker and a backup checker, each with a small version you can play with.">
+<meta property="og:url" content="https://rohanbaba.github.io/">
+<meta name="theme-color" content="#e6eaf0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l13 7.5v15L16 31 3 23.500v-15z' fill='%23ff5a1f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2310131a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+:root{
+  --page:#e6eaf0; --ink:#10131a; --soft:#4b5362; --line:#c3cad5;
+  --orange:#ff5a1f; --lime:#c8f03c; --blue:#2850f0; --steel:#b4c2d0; --night:#0a1030; --green:#0f5a41;
+  --r:22px; --gap:16px; --pad:clamp(16px,3.2vw,48px);
+  --display:"Anybody","Arial Black",Impact,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.5 var(--body)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+main,header,footer{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+
+/* top */
+#name{position:relative;overflow:hidden;overflow:clip;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#name canvas,#name svg{position:absolute;inset:0 auto auto 0;width:100%;visibility:hidden}
+#name svg{pointer-events:none}
+.handle{font-family:var(--display);font-weight:850;line-height:.8;font-size:calc((min(100vw,1560px) - 2*var(--pad))/6.1);white-space:nowrap;text-align:center;padding:.4em 0 .3em}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-top:12px;padding-bottom:clamp(20px,2.6vw,36px)}
+.intro .what{font-size:clamp(1.35rem,2.3vw,2.1rem);line-height:1.2;font-weight:550;letter-spacing:-.018em;text-wrap:balance;max-width:24em}
+.intro .not{color:var(--soft);max-width:34em}
+.intro .not a{color:var(--ink);font-weight:600}
+
+/* category bar */
+nav{position:sticky;top:0;z-index:5;background:var(--page);border-block:1.5px solid var(--ink)}
+nav ul{display:flex;gap:clamp(18px,3vw,40px);max-width:1560px;margin:auto;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;padding:13px 0;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+nav .gh{margin-left:auto}
+
+/* sections */
+section{padding-top:clamp(36px,5vw,68px);scroll-margin-top:36px}
+.sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-bottom:18px}
+h2{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 118;font-size:clamp(1.7rem,3.2vw,2.7rem);line-height:1.05;letter-spacing:-.02em}
+.sec p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.pair{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0 var(--gap)}
+.pair section{display:flex;flex-direction:column}
+.pair .tile{flex:1}
+
+/* tiles */
+.tile{overflow:hidden;overflow:clip;border-radius:var(--r);padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;min-width:0;background:var(--bg);color:var(--fg)}
+.tile h3{font-family:var(--display);font-weight:800;font-size:clamp(1.55rem,2.5vw,2.3rem);line-height:1.05;letter-spacing:-.02em;
+  font-variation-settings:"wdth" 88;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover h3,.tile:focus-within h3{font-variation-settings:"wdth" 118}
+.tile .say{margin-top:8px;max-width:36em}
+.toy{flex:1;margin:20px 0;min-height:290px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
+.toy canvas,.toy svg{display:block;width:100%}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.go{background:var(--fg);color:var(--bg);text-decoration:none;font-weight:650;padding:10px 18px;border-radius:99px;transition:transform .15s}
+.go:hover{transform:translateY(-2px)}
+.foot .src{font-weight:600;padding:10px 0}
+.when{margin-left:auto;font-size:.88rem;opacity:.86}
+.torque{--bg:var(--orange);--fg:var(--ink)} .vibe{--bg:var(--lime);--fg:var(--ink)}
+.sop{--bg:var(--blue);--fg:#fff} .nest{--bg:var(--steel);--fg:var(--ink)}
+.fly{--bg:var(--night);--fg:#fff} .strag{--bg:var(--green);--fg:#fff}
+.toy button{font:650 1rem var(--body);align-self:flex-start;color:inherit;background:none;border:2px solid currentColor;border-radius:99px;padding:9px 18px;cursor:pointer}
+.toy button:hover{background:var(--fg);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px}
+.read{font-weight:650;font-variant-numeric:tabular-nums}
+
+/* slider */
+.sl{display:block;font-weight:600}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:none;margin:2px 0 0;cursor:grab;display:block}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink);border-radius:4px}
+input[type=range]::-moz-range-track{height:4px;background:var(--ink);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--ink);border:7px solid #fff}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:7px solid #fff}
+
+/* torque */
+.bolt{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:clamp(16px,2.4vw,34px);align-items:center}
+.big{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 80;font-size:clamp(2.6rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big small{font:600 1.05rem var(--body);letter-spacing:0}
+/* sop */
+.steps label{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1.5px solid rgba(255,255,255,.35);cursor:pointer;font-weight:550}
+.steps input{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid #fff;border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.steps input:checked{background:#fff}
+.steps input:checked::after{content:"";width:7px;height:13px;border:solid var(--blue);border-width:0 3.500px 3.500px 0;transform:translateY(-2px) rotate(45deg)}
+.steps b{font-variant-numeric:tabular-nums;font-weight:650;min-width:1.8em}
+.steps input:checked~span{text-decoration:line-through;text-decoration-thickness:1.5px}
+.signed{min-height:54px;border-top:1.5px solid rgba(255,255,255,.35);padding-top:12px;display:flex;align-items:center;gap:16px}
+.stamp{font-family:var(--display);font-weight:850;font-variation-settings:"wdth" 110;font-size:1.25rem;border:3px solid var(--lime);color:var(--lime);padding:4px 12px;border-radius:8px;transform:rotate(-4deg) scale(1);transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .15s}
+.stamp[hidden]{display:block;opacity:0;transform:rotate(8deg) scale(1.8);visibility:hidden}
+/* nesting */
+.plate{position:relative;width:100%;aspect-ratio:2/1;background:#eef3f7;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.plate i{position:absolute;background:var(--ink);border-radius:2px;transition:all .7s cubic-bezier(.3,.9,.3,1)}
+.plate i:nth-child(3n){background:#43566a}.plate i:nth-child(4n){background:var(--orange)}
+/* flyby */
+.fly .toy canvas{height:clamp(300px,36vw,470px);cursor:grab;touch-action:pan-y}
+.fly .toy canvas:active{cursor:grabbing}
+/* stragglers */
+.strag circle{fill:#8fd0b4}.strag .slot{fill:none;stroke:#5fa88b;stroke-width:1.5}
+.strag .orig{fill:#ffb03a}.strag .late{fill:#ffb03a;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.strag text{fill:#fff;font:600 13px var(--body)}
+
+/* forks + extras */
+.list li{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) auto;gap:4px 28px;align-items:baseline;padding:18px 0;border-top:1.5px solid var(--line)}
+.list li:last-child{border-bottom:1.5px solid var(--line)}
+.list a{font-weight:700;font-size:1.15rem;overflow-wrap:anywhere}
+.list span{color:var(--soft)}
+footer{margin-top:clamp(48px,7vw,96px);padding-block:28px 40px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--soft)}
+footer a{color:var(--ink);font-weight:600}
+
+@media (max-width:860px){
+  .grid,.pair,.intro{grid-template-columns:minmax(0,1fr)}
+  .toy{min-height:0}
+  .list li{grid-template-columns:minmax(0,1fr)}
+  nav .gh{margin-left:0}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .bolt{grid-template-columns:104px minmax(0,1fr)}
+  .when{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="name"><h1 class="handle">rohanbaba</h1></div>
+<header>
+  <div class="intro">
+    <p class="what">Things I built because I needed them. Try them right here.</p>
+    <p class="not">This is an index of my repos, not my portfolio. For that, go to <a href="https://www.rohanchandratre.com/">rohanchandratre.com</a>.</p>
+  </div>
+</header>
+
+<nav aria-label="Categories"><ul>
+  <li><a href="#hardware">Hardware</a></li>
+  <li><a href="#travel">Travel</a></li>
+  <li><a href="#files">Files</a></li>
+  <li><a href="#forks">Forks</a></li>
+  <li class="gh"><a href="https://github.com/rohanbaba">All repos on GitHub</a></li>
+</ul></nav>
+
+<main>
+<section id="hardware">
+  <div class="sec"><h2>Hardware</h2><p>For designing, building and testing physical things. Each is a single HTML file.</p></div>
+  <div class="grid">
+
+    <article class="tile torque" data-repo="torque-studio">
+      <h3>Torque Studio</h3>
+      <p class="say">Works out how hard to tighten a bolt from the clamping force the joint needs, not from a lookup table.</p>
+      <div class="toy">
+        <div class="bolt">
+          <svg viewBox="-110 -110 220 220" aria-hidden="true">
+            <circle r="104" fill="none" stroke="#10131a" stroke-width="2" stroke-dasharray="2 8.890"/>
+            <circle r="88" fill="#10131a"/>
+            <g id="hex"><circle r="74" fill="#ffd9c9"/><path d="M0-42 36.400-21V21L0 42-36.400 21V-21z" fill="#10131a"/><path d="M0-72V-56" stroke="#10131a" stroke-width="6" stroke-linecap="round"/></g>
+          </svg>
+          <div><div class="big"><span id="tq">29</span> <small>in-lb</small></div><p class="read" id="tqs" aria-live="polite"></p></div>
+        </div>
+        <label class="sl">Tighten a #10-32 screw<input id="tqr" type="range" min="0" max="70" value="29"></label>
+      </div>
+      <div class="foot"></div>
+    </article>
+
+    <article class="tile vibe" data-repo="vibescope">
+      <h3>VibeScope</h3>
+      <p class="say">Opens vibration and shock test data and shows what changed between the sweep before a run and the sweep after.</p>
+      <div class="toy">
+        <canvas id="vib" style="height:210px" role="img" aria-label="Two resonance curves, before and after a test run"></canvas>
+        <div class="row"><span class="read" id="vbs" aria-live="polite"></span></div>
+        <label class="sl">Loosen the bracket<input id="vbr" type="range" min="0" max="140" value="67"></label>
+      </div>
+      <div class="foot"></div>
+    </article>
+
+    <article class="tile sop" data-repo="sop-the-builder">
+      <h3>SOP the Builder</h3>
+      <p class="say">Writes assembly procedures, then runs them at the bench with recorded data, sign-offs and a PDF at the end.</p>
+      <div class="toy">
+        <div class="steps">
+          <label><input type="checkbox" checked><b>2.1</b><span>Install the cover gasket</span></label>
+          <label><input type="checkbox"><b>2.2</b><span>Torque four M4 screws to 1.50&nbsp;N&#8202;·&#8202;m</span></label>
+          <label><input type="checkbox"><b>2.3</b><span>Leak check</span></label>
+          <label><input type="checkbox"><b>3.1</b><span>Final inspection and labeling</span></label>
+          <div class="signed"><span class="read" id="spl" aria-live="polite"></span><span class="stamp" id="stamp" hidden aria-hidden="true">Signed off</span></div>
+        </div>
+      </div>
+      <div class="foot"></div>
+    </article>
+
+    <article class="tile nest" data-repo="nesting-planner">
+      <h3>Nesting Planner</h3>
+      <p class="say">Fits machined parts onto plate and bar stock, tells you what to buy and what it costs, and exports a DXF.</p>
+      <div class="toy">
+        <div class="plate" id="plate" role="img" aria-label="Parts laid out on a metal plate"></div>
+        <div class="row"><button type="button" id="renest">Nest new parts</button><span class="read" id="used" aria-live="polite"></span></div>
+      </div>
+      <div class="foot"></div>
+    </article>
+  </div>
+</section>
+
+<div class="pair">
+<section id="travel">
+  <div class="sec"><h2>Travel</h2><p>For showing off where you've been.</p></div>
+  <article class="tile fly" data-repo="flyby">
+    <h3>Flyby</h3>
+    <p class="say">Turns your flight history into a video on a 3D globe, ready to post. Your flights are never uploaded.</p>
+    <div class="toy"><canvas id="globe" role="img" aria-label="A dotted globe with a plane flying around the world"></canvas>
+      <div class="row"><span class="read" id="leg"></span><span>Drag to spin</span></div></div>
+    <div class="foot"></div>
+  </article>
+</section>
+<section id="files">
+  <div class="sec"><h2>Files</h2><p>For old drives.</p></div>
+  <article class="tile strag" data-repo="stragglers">
+    <h3>Stragglers</h3>
+    <p class="say">Finds the files your backup is missing, even if the rest were moved or renamed, and copies them over. Runs on Python.</p>
+    <div class="toy">
+      <svg id="drives" viewBox="0 0 320 250" role="img" aria-label="Files on an old drive compared with a backup"></svg>
+      <div class="row"><button type="button" id="copy">Copy the missing 7</button><span class="read" id="miss" aria-live="polite"></span></div>
+    </div>
+    <div class="foot"></div>
+  </article>
+</section>
+</div>
+
+<section id="forks">
+  <div class="sec"><h2>Forks</h2><p>Other people's projects I keep a copy of.</p></div>
+  <ul class="list">
+    <li><a href="https://github.com/rohanbaba/fprime">fprime</a><span>F´, NASA JPL's framework for flight software and embedded systems.</span></li>
+    <li><a href="https://github.com/rohanbaba/RhinoNEMA23MotorControl">RhinoNEMA23MotorControl</a><span>Arduino control for the Rhino NEMA23 servo motor.</span></li>
+  </ul>
+</section>
+
+<section id="more" hidden>
+  <div class="sec"><h2>Also new</h2><p>On GitHub, not sorted yet.</p></div>
+  <ul class="list"></ul>
+</section>
+</main>
+
+<footer>
+  <p>The toys on this page are simplified. Use the real tools for real work.</p>
+  <p><a href="https://github.com/rohanbaba">GitHub</a> &nbsp; <a href="https://www.rohanchandratre.com/">Portfolio</a></p>
+</footer>
+
+<script src="name.js"></script>
+<script>
+const $=s=>document.querySelector(s), INK='#10131a';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- repo facts. To add a project: add a tile above and a line here. ---------- */
+const USER='rohanbaba';
+const REPOS={ // saved values, refreshed from GitHub when the page loads
+  'torque-studio':{pushed:'2026-08-17',pages:true},
+  'vibescope':{pushed:'2026-11-13',pages:true},
+  'sop-the-builder':{pushed:'2026-12-17',pages:true},
+  'nesting-planner':{pushed:'2026-08-11',pages:true},
+  'flyby':{pushed:'2026-12-24',pages:true},
+  'stragglers':{pushed:'2026-10-08',pages:false}
+};
+const HIDE=['rohanbaba.github.io','RMCS-220X-RPi'];
+function foot(name){
+  const r=REPOS[name], el=$(`[data-repo="${name}"] .foot`), gh=`https://github.com/${USER}/${name}`;
+  const d=new Date(r.pushed.slice(0,10)+'T12:00:00').toLocaleDateString('en',{month:'short',year:'numeric'});
+  el.innerHTML=(r.pages?`<a class="go" href="https://${USER}.github.io/${name}/">Open it</a><a class="src" href="${gh}">Code</a>`
+    :`<a class="go" href="${gh}">Download from GitHub</a>`)+`<span class="when">Updated ${d}</span>`;
+}
+Object.keys(REPOS).forEach(foot);
+fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`).then(r=>r.ok?r.json():[]).then(all=>{
+  for(const g of all){
+    if(REPOS[g.name]){Object.assign(REPOS[g.name],{pushed:g.pushed_at,pages:g.has_pages});foot(g.name)}
+    else if(!g.fork&&!HIDE.includes(g.name)){
+      const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');
+      a.href=`https://github.com/${USER}/${encodeURIComponent(g.name)}`;a.textContent=g.name;s.textContent=g.description||'';
+      li.append(a,s);$('#more ul').append(li);$('#more').hidden=false;
+    }
+  }
+}).catch(()=>{});
+
+/* run a draw loop only while its element is on screen */
+function loop(el,fn){let on=false,id;const tick=t=>{if(!on)return;fn(t);id=requestAnimationFrame(tick)};
+  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;id=requestAnimationFrame(tick)}else if(!v){on=false;cancelAnimationFrame(id)}}).observe(el)}
+function fit(c){const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+
+/* ---------- torque: P = T / (K D), #10-32 A286 ---------- */
+{const K=.165,D=.19,PY=1899,f=()=>{const T=+$('#tqr').value,P=T/(K*D),r=P/PY;
+  $('#tq').textContent=T;$('#hex').setAttribute('transform',`rotate(${T*5})`);
+  $('#tqs').textContent=(r>=1?'Past yield. The screw is stretching.':r>.75?'Getting close to yield.':r<.3?'Loose. It could slip.':'Good clamp.')+` ${Math.round(P).toLocaleString('en')} lbf`};
+ $('#tqr').oninput=f;f()}
+
+/* ---------- vibration ---------- */
+{const c=$('#vib'),F0=185.4,lo=Math.log(60),hi=Math.log(900);
+ const tr=(f,fn,z)=>{const r=f/fn;return Math.sqrt((1+(2*z*r)**2)/((1-r*r)**2+(2*z*r)**2))};
+ const draw=()=>{const s=+$('#vbr').value/1000,F1=F0*(1-s),[x,w,h]=fit(c);
+  const X=f=>(Math.log(f)-lo)/(hi-lo)*w,Y=v=>h-26-(Math.log10(v)+1.6)/3*(h-34);
+  x.strokeStyle='rgba(16,19,26,.22)';x.fillStyle=INK;x.lineWidth=1;x.font='600 12px "Instrument Sans",sans-serif';
+  for(const f of[100,200,300,400,500,600,700,800]){x.beginPath();x.moveTo(X(f),0);x.lineTo(X(f),h-22);x.stroke();if([100,200,400,800].includes(f))x.fillText(f+' Hz',X(f)-16,h-5)}
+  const curve=(fn,z,col,lw,dash)=>{x.beginPath();for(let i=0;i<=w;i+=1){const f=Math.exp(lo+i/w*(hi-lo)),v=tr(f,fn,z)*(1+.9*Math.exp(-(((f-520)/26)**2)));i?x.lineTo(i,Y(v)):x.moveTo(i,Y(v))}
+   x.strokeStyle=col;x.lineWidth=lw;x.setLineDash(dash);x.lineJoin='round';x.stroke();x.setLineDash([])};
+  curve(F0,.03,INK,2,[5,5]);curve(F1,.03+s*.12,'#2850f0',4,[]);
+  $('#vbs').textContent=`Resonance ${F0} → ${F1.toFixed(1)} Hz, ${s?'down '+(s*100).toFixed(1)+' %':'no change'}. ${s>.05?'Over the 5 % limit.':'Within limits.'}`};
+ $('#vbr').oninput=draw;new ResizeObserver(draw).observe(c);document.fonts?.ready.then(draw)}
+
+/* ---------- procedure ---------- */
+{const b=[...document.querySelectorAll('.steps input')],f=()=>{const n=b.filter(i=>i.checked).length;
+  $('#spl').textContent=n===b.length?'All steps done.':`${n} of ${b.length} steps done`;$('#stamp').hidden=n!==b.length};
+ b.forEach(i=>i.onchange=f);f();addEventListener('pageshow',f)}
+
+/* ---------- nesting: bottom-left fill with rotation ---------- */
+{const W=200,H=100,G=1.5,N=44,p=$('#plate'),els=Array.from({length:N},()=>p.appendChild(document.createElement('i')));
+ const go=()=>{const parts=Array.from({length:N},(_,i)=>i<9?[26+Math.random()*24,20+Math.random()*20]:[8+Math.random()*20,7+Math.random()*13]).sort((a,b)=>b[0]*b[1]-a[0]*a[1]);
+  const put=[];let area=0;
+  parts.forEach(([a,b],i)=>{let best=null;
+   const xs=[G,...put.map(q=>q.x+q.w+G)],ys=[G,...put.map(q=>q.y+q.h+G)];
+   for(const[w,h]of[[a,b],[b,a]])for(const x of xs)for(const y of ys){
+    if(x+w+G>W||y+h+G>H||(best&&(x+w*.3>best.s)))continue;
+    if(put.some(q=>x<q.x+q.w+G-.001&&x+w+G-.001>q.x&&y<q.y+q.h+G-.001&&y+h+G-.001>q.y))continue;
+    best={x,y,w,h,s:x+w*.3}}
+   const e=els[i].style;
+   if(best){put.push(best);area+=best.w*best.h;e.opacity=1;e.left=best.x/W*100+'%';e.top=best.y/H*100+'%';e.width=best.w/W*100+'%';e.height=best.h/H*100+'%'}
+   else{e.opacity=0;e.width=e.height=0}});
+  $('#used').textContent=`${put.length} parts, ${Math.round(area/W/H*100)} % of the plate used`};
+ $('#renest').onclick=go;go()}
+
+/* ---------- stragglers ---------- */
+{const s=$('#drives'),NS='http://www.w3.org/2000/svg',late=[6,13,17,22,29,34,38],mk=(x,y,c)=>{const e=document.createElementNS(NS,'circle');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',7.5);if(c)e.setAttribute('class',c);s.append(e);return e};
+ const pos=(i,o)=>[o+10+(i%5)*26,38+Math.floor(i/5)*26],slot=i=>(i*17+9)%40;
+ for(const[t,x]of[['Old drive',2],['Backup',194]]){const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',14);e.textContent=t;s.append(e)}
+ const mv=[];
+ for(let i=0;i<40;i++){const a=pos(i,0),b=pos(slot(i),192),l=late.includes(i);mk(...b,l?'slot':'');mk(...a,l?'orig':'')
+  if(l)mv.push([a,b])}
+ const m=mv.map(([a,b],k)=>{const e=mk(...a,'late');e.style.transitionDelay=k*70+'ms';return[e,b[0]-a[0],b[1]-a[1]]});
+ let done=false;const f=()=>{m.forEach(([e,x,y])=>e.style.transform=done?`translate(${x}px,${y}px)`:'');
+  $('#copy').textContent=done?'Start over':'Copy the missing 7';$('#miss').textContent=done?'Nothing missing':'33 of 40 backed up'};
+ $('#copy').onclick=()=>{done=!done;f()};f()}
+
+/* ---------- globe ---------- */
+{const DOTS=[-61,-55,-55,-67,-54,-71,-53,-75,-53,-74,-53,-69,-52,-60,-50,-73,-50,-69,-49,-75,-49,69,-49,70,-48,-74,-48,-69,-48,-66,-47,168,-46,-75,-46,170,-45,-74,-45,-70,-45,-67,-45,167,-45,169,-43,146,-43,147,-43,172,-42,-74,-42,-71,-42,-67,-42,146,-42,148,-42,171,-42,172,-41,-64,-40,-73,-40,-72,-40,-68,-40,-65,-40,175,-40,176,-39,-62,-39,146,-38,-58,-38,142,-38,143,-37,-74,-37,-73,-37,-69,-37,-66,-37,-63,-37,-59,-37,140,-37,141,-37,144,-37,147,-37,176,-36,137,-35,-72,-35,-70,-35,-67,-35,-63,-35,-61,-35,-57,-35,20,-35,116,-35,118,-35,136,-35,139,-35,140,-35,143,-35,146,-35,149,-34,-54,-34,21,-34,24,-34,123,-33,27,-33,124,-32,-71,-32,-68,-32,-65,-32,-62,-32,-59,-32,-56,-32,-53,-32,19,-32,20,-32,23,-32,27,-32,116,-32,118,-32,120,-32,124,-32,134,-32,136,-32,139,-32,142,-32,145,-32,148,-32,151,-32,29,-32,126,-32,132,-30,-71,-30,-69,-30,-66,-30,-63,-30,-60,-30,-58,-30,-54,-30,-51,-30,17,-30,20,-30,23,-30,25,-30,29,-30,116,-30,117,-30,120,-30,124,-30,126,-30,129,-30,132,-30,135,-30,138,-30,141,-30,144,-30,147,-30,150,-30,153,-29,31,-28,16,-27,-70,-27,-68,-27,-65,-27,-62,-27,-59,-27,-56,-27,-53,-27,-51,-27,15,-27,16,-27,19,-27,22,-27,25,-27,28,-27,31,-27,114,-27,115,-27,117,-27,120,-27,124,-27,126,-27,129,-27,132,-27,135,-27,138,-27,141,-27,144,-27,146,-27,149,-27,153,-25,34,-25,44,-25,45,-24,-70,-24,-69,-24,-66,-24,-63,-24,-60,-24,-58,-24,-55,-24,-52,-24,-50,-24,15,-24,16,-24,19,-24,22,-24,24,-24,27,-24,30,-24,33,-24,44,-24,47,-24,114,-24,115,-24,118,-24,121,-24,124,-24,126,-24,129,-24,132,-24,135,-24,138,-24,141,-24,143,-24,146,-24,149,-24,152,-23,-47,-23,-43,-22,-70,-22,-68,-22,-65,-22,-62,-22,-59,-22,-57,-22,-54,-22,-51,-22,-48,-22,-46,-22,-43,-22,15,-22,15,-22,18,-22,22,-22,24,-22,27,-22,30,-22,32,-22,35,-22,43,-22,46,-22,115,-22,116,-22,119,-22,121,-22,124,-22,127,-22,129,-22,132,-22,135,-22,138,-22,141,-22,144,-22,146,-22,149,-22,166,-21,165,-20,-40,-19,-70,-19,-67,-19,-64,-19,-61,-19,-59,-19,-56,-19,-53,-19,-50,-19,-47,-19,-44,-19,-42,-19,13,-19,16,-19,19,-19,21,-19,24,-19,27,-19,29,-19,32,-19,35,-19,44,-19,45,-19,48,-19,121,-19,122,-19,125,-19,127,-19,130,-19,133,-19,136,-19,139,-19,141,-19,144,-19,147,-18,-70,-18,-40,-18,12,-18,178,-17,37,-16,-73,-16,-71,-16,-68,-16,-66,-16,-63,-16,-60,-16,-57,-16,-55,-16,-52,-16,-49,-16,-47,-16,-44,-16,-41,-16,-39,-16,12,-16,13,-16,15,-16,18,-16,21,-16,23,-16,26,-16,29,-16,32,-16,34,-16,37,-16,40,-16,45,-16,48,-16,124,-16,126,-16,129,-16,131,-16,134,-16,137,-16,142,-16,145,-16,168,-16,-75,-16,141,-15,50,-14,-76,-14,-73,-14,-71,-14,-68,-14,-65,-14,-63,-14,-60,-14,-57,-14,-54,-14,-52,-14,-49,-14,-46,-14,-44,-14,-41,-14,13,-14,15,-14,18,-14,20,-14,23,-14,26,-14,28,-14,31,-14,34,-14,37,-14,39,-14,49,-14,50,-14,130,-14,132,-14,135,-14,142,-14,143,-13,-77,-13,-38,-12,-77,-12,-75,-12,-72,-12,-70,-12,-67,-12,-64,-12,-61,-12,-59,-12,-56,-12,-54,-12,-51,-12,-49,-12,-46,-12,-44,-12,-41,-12,-38,-12,14,-12,15,-12,18,-12,20,-12,23,-12,26,-12,28,-12,31,-12,34,-12,36,-12,39,-12,131,-12,131,-12,136,-12,142,-12,154,-12,160,-11,123,-10,120,-10,148,-10,149,-9,-79,-9,-77,-9,-74,-9,-72,-9,-69,-9,-67,-9,-64,-9,-62,-9,-59,-9,-56,-9,-53,-9,-51,-9,-48,-9,-45,-9,-43,-9,-40,-9,-38,-9,13,-9,15,-9,18,-9,20,-9,23,-9,26,-9,28,-9,30,-9,33,-9,35,-9,38,-9,116,-9,117,-9,120,-9,125,-9,141,-9,143,-9,147,-9,158,-9,161,-8,-35,-8,111,-8,112,-8,130,-8,138,-7,107,-7,106,-7,134,-7,155,-6,-81,-6,-79,-6,-77,-6,-74,-6,-72,-6,-69,-6,-66,-6,-63,-6,-61,-6,-58,-6,-56,-6,-53,-6,-51,-6,-48,-6,-45,-6,-43,-6,-40,-6,-37,-6,-35,-6,13,-6,15,-6,18,-6,20,-6,22,-6,25,-6,27,-6,30,-6,33,-6,36,-6,38,-6,133,-6,139,-6,140,-6,143,-6,146,-6,149,-6,150,-5,104,-5,120,-5,122,-5,155,-4,136,-4,-80,-4,-79,-4,-76,-4,-74,-4,-71,-4,-68,-4,-66,-4,-64,-4,-61,-4,-58,-4,-56,-4,-53,-4,-50,-4,-48,-4,-45,-4,-42,-4,-40,-4,12,-4,12,-4,14,-4,17,-4,20,-4,23,-4,25,-4,28,-4,31,-4,33,-4,35,-4,38,-4,103,-4,106,-4,115,-4,116,-4,120,-4,122,-4,127,-4,133,-4,134,-4,137,-4,139,-4,142,-4,153,-3,102,-3,112,-3,129,-2,41,-2,125,-1,-81,-1,-79,-1,-76,-1,-74,-1,-71,-1,-69,-1,-66,-1,-63,-1,-61,-1,-58,-1,-55,-1,-53,-1,-50,-1,-48,-1,9,-1,12,-1,15,-1,18,-1,20,-1,22,-1,25,-1,27,-1,30,-1,33,-1,36,-1,38,-1,41,-1,99,-1,101,-1,103,-1,110,-1,111,-1,113,-1,116,-1,120,-1,122,-1,131,-1,132,-1,136,0,124,1,43,1,97,1,127,2,-78,2,-76,2,-74,2,-71,2,-69,2,-66,2,-64,2,-61,2,-58,2,-55,2,-53,2,-50,2,10,2,12,2,15,2,18,2,20,2,22,2,25,2,28,2,30,2,33,2,36,2,38,2,41,2,43,2,99,2,101,2,103,2,111,2,113,2,116,3,46,4,-77,4,-74,4,-71,4,-69,4,-66,4,-64,4,-61,4,-59,4,-56,4,-53,4,10,4,12,4,14,4,17,4,20,4,23,4,25,4,28,4,31,4,33,4,35,4,38,4,41,4,43,4,46,4,96,4,99,4,101,4,114,4,117,5,-8,5,6,5,7,5,-77,5,-9,5,-6,5,-4,5,-1,5,119,6,81,6,125,7,-77,7,-74,7,-72,7,-69,7,-67,7,-64,7,-62,7,-59,7,-11,7,-9,7,-6,7,-4,7,-1,7,2,7,5,7,7,7,10,7,12,7,14,7,17,7,20,7,23,7,25,7,28,7,31,7,33,7,36,7,38,7,41,7,43,7,46,7,49,7,80,7,81,7,100,7,101,7,124,7,125,7,-80,7,-78,7,-12,9,-83,9,77,9,105,9,118,10,-84,10,-83,10,-79,10,-75,10,-72,10,-70,10,-67,10,-64,10,-61,10,-13,10,-12,10,-9,10,-6,10,-4,10,-1,10,2,10,5,10,7,10,10,10,12,10,15,10,17,10,20,10,23,10,25,10,28,10,31,10,34,10,36,10,39,10,42,10,44,10,47,10,49,10,76,10,78,10,99,10,105,10,123,10,138,10,-75,11,-15,11,99,11,104,11,107,11,119,11,122,12,-87,12,-86,12,-84,12,-72,12,-16,12,-14,12,-11,12,-9,12,-6,12,-4,12,-1,12,1,12,4,12,7,12,10,12,12,12,15,12,18,12,20,12,23,12,26,12,29,12,31,12,34,12,37,12,39,12,42,12,75,12,77,12,79,12,99,12,103,12,103,12,105,12,108,12,121,12,123,12,125,13,44,14,-90,14,47,14,-92,14,-90,14,-87,14,-85,14,-17,14,-14,14,-12,14,-9,14,-7,14,-4,14,-1,14,1,14,4,14,7,14,10,14,12,14,15,14,18,14,21,14,23,14,26,14,29,14,31,14,34,14,37,14,40,14,43,14,45,14,48,14,74,14,77,14,98,14,99,14,102,14,104,14,107,14,121,15,-24,15,50,15,80,16,-96,16,-93,16,74,16,95,17,-101,17,-99,17,-97,17,-94,17,-91,17,-88,17,-16,17,-15,17,-12,17,-9,17,-6,17,-4,17,-1,17,2,17,5,17,7,17,10,17,13,17,16,17,18,17,21,17,24,17,26,17,29,17,32,17,35,17,37,17,43,17,46,17,48,17,51,17,54,17,74,17,76,17,78,17,81,17,95,17,98,17,100,17,103,17,106,17,121,17,122,18,-78,18,42,19,-103,19,-74,19,-72,19,-69,19,57,19,84,19,109,19,-156,19,-81,20,-155,20,-105,20,-104,20,-101,20,-98,20,-90,20,-88,20,-77,20,-76,20,-73,20,-16,20,-15,20,-12,20,-9,20,-6,20,-4,20,-1,20,2,20,5,20,7,20,10,20,13,20,16,20,18,20,21,20,24,20,26,20,29,20,32,20,35,20,41,20,44,20,47,20,49,20,52,20,55,20,57,20,73,20,74,20,77,20,79,20,82,20,85,20,94,20,97,20,99,20,102,20,105,20,111,21,40,21,92,21,70,21,107,22,-160,22,-84,22,-80,22,88,22,113,23,-106,23,-103,23,-100,23,-84,23,-81,23,-16,23,-15,23,-12,23,-10,23,-7,23,-4,23,-1,23,2,23,5,23,8,23,11,23,13,23,16,23,19,23,21,23,24,23,27,23,30,23,33,23,36,23,39,23,42,23,44,23,47,23,50,23,53,23,55,23,58,23,71,23,73,23,75,23,78,23,81,23,84,23,87,23,90,23,93,23,95,23,98,23,101,23,104,23,106,23,109,23,112,23,115,23,121,24,-110,24,69,24,-107,24,118,25,-112,25,-111,25,-107,25,-105,25,-102,25,-100,25,-78,25,-15,25,-12,25,-10,25,-7,25,-4,25,-1,25,2,25,5,25,8,25,11,25,13,25,16,25,19,25,22,25,25,25,28,25,31,25,34,25,38,25,39,25,42,25,46,25,48,25,51,25,56,25,67,25,68,25,71,25,74,25,77,25,80,25,83,25,86,25,89,25,91,25,94,25,97,25,100,25,103,25,106,25,109,25,112,25,114,25,117,25,121,26,-81,26,58,26,60,26,63,28,-114,28,-114,28,-110,28,-108,28,-105,28,-102,28,-99,28,-82,28,-81,28,-13,28,-10,28,-7,28,-4,28,-1,28,2,28,5,28,8,28,11,28,14,28,17,28,19,28,23,28,26,28,29,28,31,28,36,28,38,28,41,28,43,28,46,28,53,28,55,28,58,28,61,28,64,28,67,28,70,28,73,28,76,28,79,28,82,28,85,28,87,28,91,28,94,28,97,28,99,28,102,28,106,28,109,28,111,28,114,28,117,28,121,28,52,29,-96,30,-93,30,-90,30,-85,30,-116,30,-113,30,-111,30,-108,30,-104,30,-101,30,-99,30,-95,30,-92,30,-89,30,-87,30,-83,30,-9,30,-7,30,-4,30,-1,30,2,30,5,30,8,30,11,30,14,30,17,30,20,30,23,30,26,30,30,30,32,30,35,30,39,30,41,30,44,30,48,30,51,30,53,30,56,30,60,30,63,30,65,30,69,30,72,30,75,30,78,30,81,30,84,30,87,30,90,30,93,30,96,30,100,30,102,30,105,30,108,30,112,30,114,30,117,30,121,31,131,33,-117,33,-113,33,-111,33,-108,33,-104,33,-101,33,-99,33,-95,33,-92,33,-89,33,-85,33,-83,33,-9,33,-7,33,-5,33,-1,33,2,33,5,33,8,33,11,33,21,33,35,33,36,33,39,33,43,33,46,33,49,33,52,33,55,33,59,33,61,33,64,33,68,33,71,33,74,33,77,33,80,33,84,33,86,33,89,33,93,33,96,33,99,33,102,33,105,33,108,33,112,33,114,33,118,33,131,33,-80,33,121,33,126,33,130,33,133,34,-118,35,33,35,137,35,-121,35,-117,35,-114,35,-111,35,-108,35,-104,35,-101,35,-98,35,-95,35,-92,35,-88,35,-85,35,-82,35,-79,35,-6,35,-1,35,2,35,6,35,8,35,24,35,34,35,37,35,41,35,44,35,48,35,50,35,54,35,57,35,61,35,63,35,67,35,70,35,73,35,76,35,79,35,83,35,86,35,89,35,92,35,96,35,99,35,102,35,105,35,109,35,112,35,115,35,118,35,127,35,128,35,133,35,134,35,138,36,-121,36,33,37,-4,37,15,37,27,37,28,37,121,37,141,38,-76,38,13,38,-123,38,-122,38,-119,38,-115,38,-111,38,-109,38,-105,38,-102,38,-98,38,-94,38,-92,38,-88,38,-85,38,-81,38,-78,38,-8,38,-4,38,-1,38,16,38,20,38,23,38,27,38,29,38,32,38,36,38,39,38,42,38,45,38,54,38,55,38,59,38,62,38,66,38,69,38,72,38,76,38,79,38,82,38,86,38,89,38,93,38,95,38,99,38,102,38,106,38,110,38,112,38,116,38,126,38,140,39,-9,39,49,39,122,40,-75,40,3,40,9,40,123,41,-123,41,-120,41,-116,41,-112,41,-109,41,-106,41,-102,41,-98,41,-96,41,-92,41,-88,41,-84,41,-82,41,-78,41,-74,41,-8,41,-5,41,-1,41,9,41,15,41,16,41,19,41,23,41,27,41,30,41,33,41,37,41,41,41,44,41,47,41,55,41,58,41,61,41,65,41,69,41,71,41,75,41,79,41,83,41,85,41,89,41,93,41,96,41,99,41,103,41,107,41,110,41,113,41,117,41,121,41,124,41,127,42,-124,42,-71,42,2,42,53,42,131,42,140,42,143,43,-124,43,-121,43,-118,43,-114,43,-110,43,-106,43,-102,43,-100,43,-96,43,-92,43,-88,43,-85,43,-81,43,-78,43,-74,43,-9,43,-5,43,-1,43,2,43,11,43,13,43,18,43,20,43,24,43,28,43,41,43,42,43,46,43,53,43,56,43,60,43,64,43,68,43,71,43,75,43,79,43,82,43,86,43,89,43,93,43,97,43,101,43,103,43,107,43,111,43,115,43,119,43,122,43,125,43,129,43,133,43,141,43,144,44,-70,44,-66,44,6,44,52,44,34,45,-63,45,35,45,136,45,148,46,-124,46,-123,46,-119,46,-116,46,-112,46,-108,46,-104,46,-101,46,-97,46,-93,46,-88,46,-84,46,-81,46,-77,46,-73,46,-69,46,-66,46,-61,46,-1,46,2,46,6,46,10,46,14,46,18,46,21,46,25,46,29,46,34,46,38,46,40,46,44,46,48,46,53,46,55,46,59,46,63,46,67,46,70,46,74,46,78,46,82,46,85,46,90,46,94,46,98,46,102,46,105,46,109,46,113,46,117,46,120,46,124,46,128,46,132,46,136,46,150,47,142,47,143,47,-55,47,-53,48,-4,49,-125,49,-122,49,-117,49,-113,49,-109,49,-106,49,-101,49,-97,49,-93,49,-90,49,-85,49,-81,49,-77,49,-74,49,-70,49,-65,49,-58,49,-4,49,-1,49,3,49,7,49,10,49,14,49,19,49,23,49,26,49,30,49,35,49,39,49,43,49,46,49,50,49,55,49,59,49,62,49,66,49,71,49,75,49,78,49,82,49,87,49,91,49,94,49,98,49,102,49,107,49,110,49,114,49,118,49,123,49,127,49,130,49,134,49,139,49,143,50,-127,51,-128,51,-124,51,-120,51,-116,51,-111,51,-107,51,-102,51,-99,51,-95,51,-90,51,-86,51,-81,51,-78,51,-74,51,-69,51,-65,51,-60,51,-4,51,-2,51,3,51,7,51,12,51,15,51,19,51,24,51,28,51,33,51,36,51,40,51,45,51,49,51,54,51,57,51,61,51,66,51,70,51,75,51,79,51,83,51,87,51,91,51,96,51,100,51,104,51,108,51,112,51,117,51,121,51,125,51,129,51,133,51,138,51,142,52,158,52,-174,52,-57,52,-10,53,-129,53,173,54,-167,54,-133,54,-130,54,-127,54,-123,54,-119,54,-114,54,-109,54,-104,54,-101,54,-96,54,-91,54,-87,54,-78,54,-74,54,-69,54,-64,54,-58,54,-9,54,-6,54,-2,54,8,54,12,54,16,54,21,54,25,54,30,54,35,54,38,54,43,54,48,54,53,54,57,54,61,54,66,54,70,54,75,54,80,54,83,54,88,54,93,54,97,54,102,54,106,54,110,54,115,54,120,54,125,54,128,54,133,54,139,54,156,54,-83,54,143,54,160,55,-163,56,-160,56,-132,56,-131,56,-127,56,-122,56,-117,56,-112,56,-107,56,-103,56,-98,56,-93,56,-76,56,-74,56,-69,56,-64,56,-4,56,8,56,13,56,22,56,27,56,32,56,36,56,41,56,46,56,51,56,56,56,60,56,65,56,70,56,75,56,80,56,84,56,89,56,94,56,99,56,104,56,108,56,113,56,118,56,123,56,128,56,132,56,137,56,156,56,161,58,-154,58,-137,58,6,59,-161,59,-157,59,-138,59,-136,59,-131,59,-127,59,-121,59,-116,59,-110,59,-105,59,-101,59,-95,59,-77,59,-75,59,-65,59,-64,59,6,59,9,59,13,59,24,59,29,59,35,59,39,59,44,59,50,59,55,59,60,59,65,59,70,59,76,59,81,59,86,59,91,59,96,59,102,59,106,59,112,59,117,59,123,59,128,59,132,59,138,59,153,59,161,60,-166,60,-151,60,18,60,142,60,148,60,163,61,-146,61,-46,61,169,61,-165,61,-160,61,-154,61,-148,61,-142,61,-136,61,-130,61,-126,61,-120,61,-114,61,-109,61,-103,61,-97,61,-77,61,-75,61,-49,61,-47,61,5,61,9,61,15,61,23,61,26,61,31,61,37,61,43,61,49,61,55,61,59,61,65,61,71,61,77,61,82,61,88,61,94,61,98,61,104,61,110,61,116,61,122,61,128,61,132,61,138,61,144,61,149,61,155,61,161,61,167,61,171,62,-66,63,-82,63,177,63,-171,63,-92,64,-161,64,-156,64,-150,64,-143,64,-138,64,-132,64,-126,64,-119,64,-113,64,-106,64,-100,64,-95,64,-89,64,-82,64,-73,64,-70,64,-50,64,-46,64,-22,64,-20,64,10,64,17,64,25,64,28,64,34,64,41,64,47,64,54,64,60,64,65,64,71,64,78,64,84,64,90,64,97,64,102,64,108,64,114,64,121,64,127,64,134,64,140,64,145,64,151,64,158,64,164,64,170,64,177,65,-173,65,-165,65,-14,66,-180,66,-63,66,-40,67,-180,67,-173,67,-160,67,-159,67,-153,67,-146,67,-139,67,-132,67,-125,67,-118,67,-112,67,-105,67,-98,67,-91,67,-84,67,-71,67,-64,67,-52,67,-50,67,-43,67,-37,67,14,67,18,67,25,67,32,67,39,67,45,67,52,67,59,67,66,67,75,67,80,67,86,67,93,67,100,67,107,67,114,67,119,67,127,67,134,67,141,67,148,67,155,67,160,67,168,67,175,68,-77,68,-30,69,-162,69,-157,69,-149,69,-141,69,-131,69,-125,69,-113,69,-110,69,-98,69,-94,69,-84,69,-76,69,-72,69,-51,69,-49,69,-41,69,-33,69,16,69,20,69,27,69,35,69,49,69,63,69,70,69,78,69,82,69,90,69,98,69,104,69,112,69,119,69,127,69,135,69,143,69,151,69,158,69,166,69,174,70,-26,71,-180,71,53,72,-124,72,-117,72,-108,72,-100,72,-88,72,-82,72,-55,72,-48,72,-39,72,-30,72,53,72,70,72,75,72,84,72,93,72,102,72,111,72,120,72,129,72,140,72,146,74,-21,75,-112,75,-88,75,-85,75,-54,75,-46,75,-35,75,-25,75,56,75,59,75,88,75,99,75,109,75,-106,75,139,75,142,76,-67,77,-119,77,-101,77,-88,77,-79,77,-67,77,-55,77,-43,77,-31,77,67,77,104,77,107,77,16,77,22,80,-92,80,-84,80,-65,80,-54,80,-38,80,-23,80,11,80,96,80,25,80,53,81,64,82,-81,82,-76,82,-55,82,-39,83,-26];
+ const R=Math.PI/180,v=(la,lo)=>[Math.cos(la*R)*Math.sin(lo*R),Math.sin(la*R),Math.cos(la*R)*Math.cos(lo*R)];
+ const P=[];for(let i=0;i<DOTS.length;i+=2)P.push(v(DOTS[i],DOTS[i+1]));
+ const C=[['Mumbai',19.1,72.9],['Dubai',25.2,55.3],['London',51.5,-.4],['New York',40.7,-73.8],['San Francisco',37.6,-122.4],['Tokyo',35.6,139.8],['Singapore',1.4,103.9]];
+ const V=C.map(c=>v(c[1],c[2])),n=C.length,c=$('#globe');
+ const ang=(a,b)=>Math.acos(clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1));
+ const at=(a,b,t)=>{const o=ang(a,b),s=Math.sin(o),p=Math.sin((1-t)*o)/s,q=Math.sin(t*o)/s,l=1+Math.sin(t*Math.PI)*o*.13;return a.map((k,i)=>(k*p+b[i]*q)*l)};
+ let yaw=-60*R,tilt=22*R,hold=0,drag=null,leg=0,t=0,last=0;
+ const draw=now=>{const dt=Math.min(50,now-last||16);last=now;
+  if(!still){t+=dt/(900+1700*ang(V[leg],V[(leg+1)%n]));if(t>=1){t=0;leg=(leg+1)%n}}
+  const pl=at(V[leg],V[(leg+1)%n],still?.6:t);
+  if(!drag&&now>hold){let d=-Math.atan2(pl[0],pl[2])-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*(still?1:.03);tilt+=(22*R-tilt)*.03}
+  const[x,w,h]=fit(c),r=Math.min(w,h)*.43,cx=w/2,cy=h/2,cy_=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const pr=p=>{const X=p[0]*cy_+p[2]*sy,Z=-p[0]*sy+p[2]*cy_;return[cx+X*r,cy-(p[1]*ct-Z*st)*r,p[1]*st+Z*ct]};
+  x.fillStyle='#142060';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+  for(const p of P){const q=pr(p);if(q[2]<=0)continue;x.fillStyle=`rgba(150,185,255,${.25+.75*q[2]})`;const s=r/105*(.55+.45*q[2]);x.fillRect(q[0]-s/2,q[1]-s/2,s,s)}
+  const arc=(i,to,a)=>{x.lineCap='round';x.lineWidth=2.6;x.strokeStyle=`rgba(255,176,58,${a})`;let pen=false;x.beginPath();
+   for(let k=0;k<=40;k++){const p=at(V[i],V[(i+1)%n],k/40*to),q=pr(p),vis=q[2]>0||Math.hypot(q[0]-cx,q[1]-cy)>r;if(vis){pen?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}pen=vis}x.stroke()};
+  for(let i=0;i<n;i++)if(i!==leg)arc(i,1,.4);arc(leg,still?1:t,1);
+  x.font='600 13px "Instrument Sans",sans-serif';
+  V.forEach((p,i)=>{const q=pr(p);if(q[2]<.05)return;x.fillStyle='#fff';x.beginPath();x.arc(q[0],q[1],3.6,0,7);x.fill();if(i===leg||i===(leg+1)%n)x.fillText(C[i][0],q[0]+9,q[1]+(i===leg?18:-9))});
+  const q=pr(pl);if(q[2]>0){x.fillStyle='#fff';x.beginPath();x.arc(q[0],q[1],6,0,7);x.fill();x.fillStyle='#ff5a1f';x.beginPath();x.arc(q[0],q[1],3.6,0,7);x.fill()}
+  const s=`${C[leg][0]} to ${C[(leg+1)%n][0]}`;if($('#leg').textContent!==s)$('#leg').textContent=s};
+ c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])/170;tilt=clamp(tilt+(e.clientY-drag[1])/170,-1.2,1.2);drag=[e.clientX,e.clientY]};
+ c.onpointerup=c.onpointercancel=()=>{drag=null;hold=performance.now()+2500};
+ loop(c,draw)}
+</script>
+</body>
+</html>
