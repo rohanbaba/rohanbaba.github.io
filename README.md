@@ -1,5 +1,7 @@
 # rohanbaba.github.io
 
+[![tests](https://github.com/rohanbaba/rohanbaba.github.io/actions/workflows/tests.yml/badge.svg)](https://github.com/rohanbaba/rohanbaba.github.io/actions/workflows/tests.yml)
+
 Things I built because I needed them: hardware tools, a flight map maker and a backup checker, each with a small version you can play with.
 
 **[Open the page](https://rohanbaba.github.io/)**
