@@ -279,7 +279,7 @@ const REPOS={ // saved values, refreshed from GitHub when the page loads
   'flyby':{pushed:'2026-12-24',pages:true},
   'stragglers':{pushed:'2026-10-08',pages:false}
 };
-const HIDE=['rohanbaba.github.io','RMCS-220X-RPi'];
+const HIDE=['rohanbaba','rohanbaba.github.io','RMCS-220X-RPi'];
 function foot(name){
   const r=REPOS[name], el=$(`[data-repo="${name}"] .foot`), gh=`https://github.com/${USER}/${name}`;
   const d=new Date(r.pushed.slice(0,10)+'T12:00:00').toLocaleDateString('en',{month:'short',year:'numeric'});
